@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>La parabola</title>
+
+<!-- MathJax: Beautiful and accessible math in all browsers
+        https://www.mathjax.org/#gettingstarted 
+-->
+
+
+<!-- Se scrivi da solo il tuo codice HTML puoi includere la libreria MathJax 
+     aggiungendo il seguente snippet (pezzetto di codice) alla tua pagina: -->
+  <script id="MathJax-script" async
+          src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+  </script>
+
+<!-- 
+  Con queste impostazioni nel tag script modifico il comportamento di default di MathJax.
+  Invece che dover iniziare e finire la scrittura delle espressioni con il primo metodo indicato,
+  posso farlo con il secondo, più utilizzato nei file Markdown che vedremo prossimamente:
+   - in-line mathematics:   \(...\)  ->  $...$
+   - displayed mathematics: \[...\]  -> $$...$$ 
+-->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: {'[+]': [['$', '$']]},
+        tags: 'ams'
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+</script>
+
+
+<script>
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+document.addEventListener('keydown', function(e) {
+
+  // Block F12
+  if (e.key === 'F12') {
+    e.preventDefault();
+  }
+
+  // Block Ctrl+Shift+I / Ctrl+Shift+J / Ctrl+U
+  if (
+    (e.ctrlKey && e.shiftKey && ['I','J','C'].includes(e.key)) ||
+    (e.ctrlKey && e.key === 'u')
+  ) {
+    e.preventDefault();
+  }
+
+});
+
+
+</script>
+
+<script>
+
+let alreadyTriggered = false;
+
+function lockExam(seconds = 20) {
+
+    if (alreadyTriggered) return;
+    alreadyTriggered = true;
+
+    clearInterval(devtoolsCheck);
+
+    document.body.style.overflow = "hidden";
+
+    document.body.innerHTML = `
+        <div id="lockScreen" style="
+            height:100vh;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            font-family:Arial,sans-serif;
+            background:#111;
+            color:white;
+            padding:40px;
+        ">
+
+            <h1 style="color:#ff0000">Hai <em>per caso</em> aperto gli <code>strumenti per sviluppatori</code>?</h1>
+
+            <hr style="width:80%; margin:20px 0;">
+
+            <p style="
+                max-width:700px;
+                line-height:1.6;
+                font-size:20px;
+            ">
+                Ti avevo detto di non usare scorciatoie...<br><br>
+
+                Rimettiti al lavoro, hai già perso abbastanza tempo! <br><span style="font-size: 50px;">😡</span><br>
+
+                Se non riesci a sbloccare la schermata,
+                chiamami.
+            </p>
+
+            <div id="countdown" style="
+                margin-top:10px;
+                font-size:72px;
+                font-weight:bold;
+                color:#ff0000;
+            ">
+                ${seconds}
+            </div>
+
+            <p style="margin-top:20px;">
+                ...oppure attendi <em><b><u>con pazienza</u></b></em> il termine del blocco...
+            </p>
+
+            <p style="margin-top:40px; opacity:0.7;">
+                — Stefano Caglio
+            </p>
+
+        </div>
+    `;
+
+    let remaining = seconds;
+
+    const countdown = setInterval(() => {
+
+        remaining--;
+
+        document.getElementById("countdown").innerText = remaining;
+
+        if (remaining <= 0) {
+
+            clearInterval(countdown);
+
+            // Unlock page
+            location.reload();
+
+            // Alternative:
+            // window.location.href = "exam.html";
+
+        }
+
+    }, 1000);
+
+}
+
+
+const devtoolsCheck = setInterval(() => {
+
+    const devtools =
+        window.outerWidth - window.innerWidth > 160 ||
+        window.outerHeight - window.innerHeight > 160;
+
+    if (devtools) {
+        lockExam(30);
+    }
+
+}, 500);
+
+
+// Disable right click
+document.addEventListener("contextmenu", e => {
+    e.preventDefault();
+});
+
+
+// Block common shortcuts
+document.addEventListener("keydown", e => {
+
+    if (e.key === "F12") {
+        e.preventDefault();
+    }
+
+    if (
+        e.ctrlKey &&
+        e.shiftKey &&
+        ["I", "J", "C"].includes(e.key.toUpperCase())
+    ) {
+        e.preventDefault();
+    }
+
+    if (
+        e.ctrlKey &&
+        e.key.toUpperCase() === "U"
+    ) {
+        e.preventDefault();
+    }
+
+});
+
+</script>
+
+
+</head>
+<body style="-webkit-user-select: none; -ms-user-select: none; user-select: none;">
+<div id="alto" style="width: 50%; margin-left: auto; margin-right: auto;">
+<p style="text-align: center;">Lavoro sviluppato da Nome Cognome il XX/05/2026 | Torna alla <a href="VerificaLaTeX_1.html">homepage</a></p>
+<hr>
+<h1>La parabola</h1>
+<h2> Parabola con asse coincidente con l'asse y e vertice nell'origine</h2>
+
+
+
+<p>Determiniamo l'equazione della generica parabola con asse coincidente con l'asse $y$ 
+  e vertice nell'origine degli assi. <br>
+  Il fuoco $F$ è un punto dell'asse $y$ di coordinate $F (0; f)$, con $f \neq 0$.</p>
+<p>La direttrice, quindi, è una retta parallela all'asse $x$ e interseca l'asse $y$
+  in un punto $D$ tale che $\overline{FO} = \overline{OD}$, cioè $D(0; - f)$.
+  L'equazione della direttrice è pertanto:
+$$y =-f$$ </p>
+
+<p>Indichiamo con $P(x; y)$ un punto qualsiasi della parabola, con $H$ il 
+piede della perpendicolare condotta da P alla direttrice e imponiamo la condizione:
+$$\overline{PF} = \overline{PH}$$</p>
+
+<div style="width: 40%; margin-left: auto; margin-right: auto;">
+<img src="parabola1.png" width="100%">
+</div>
+
+<p>Poiché $\overline{PF} = \sqrt{x^2 + (y -f)^2}$ e $\overline{PH}= |y+f|$, si ha:
+$$\sqrt{x^2+(y-f)^2}=|y+f|$$</p>
+
+<p>Eleviamo i due membri al quadrato:
+$$x^2+(y-f)^2 = (y+f)^2 \rightarrow  x^2 + y^2 - 2fy + f^2 = y^2 + 2fy + f^2 \rightarrow x^2 = 4fy$$</p>
+
+<p>Ricavando $y$, otteniamo: $y = \displaystyle\frac{1}{4f}x^2$</p>
+
+<p>Posto $a = \displaystyle\frac{1}{4f}$, l'equazione precedente diventa:
+$$y = ax^2$$
+ovvero l'equazione della parabola con vertice nell'origine e asse 
+coincidente con l'asse $y$.</p>
+
+<p>Poiché $f \neq 0$, $a$ risulta definito ed è $a \neq 0$. Da $a = \displaystyle\frac{1}{4f}$ 
+ricaviamo $f=\displaystyle\frac{1}{4a}$ quindi:
+  <ul>
+    <li><b>le coordinate del fuoco sono: $\displaystyle F\big(0;\frac{1}{4a}\big)$</b></li>
+    <li><b>l'equazione della direttrice è: $\displaystyle  y = -\frac{1}{4a}$</b></li>
+  </ul>
+</p>
+
+<div style="width: 40%; margin-left: auto; margin-right: auto;">
+<img src="parabola2.png" width="100%">
+</div>
+
+<p style="text-align: center;">[<a href="#alto">torna in alto</a>]</p>
+
+</body>
+</html>
